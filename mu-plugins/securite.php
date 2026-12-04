@@ -18,7 +18,7 @@ add_action('template_redirect', function () {
         wp_safe_redirect(home_url('/'), 301);
         exit;
     }
-});
+}, 1); // priorité 1 : avant redirect_canonical (priorité 10), qui révélerait /author/<identifiant>/
 
 // 2. XML-RPC coupé : la boutique ne s'en sert pas, les robots si (milliers d'essais de mots de passe en une requête).
 add_filter('xmlrpc_enabled', '__return_false');
